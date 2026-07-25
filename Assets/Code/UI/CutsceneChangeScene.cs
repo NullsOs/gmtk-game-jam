@@ -2,23 +2,31 @@ using UnityEngine;
 
 public class CutsceneChangeScene : MonoBehaviour
 {
-    public float timer;
+    [Header("Timer")]
+    [SerializeField] private float timer = 5f;
+
+    [Header("Continue UI")]
+    public GameObject continueButton;
+
     private float _timer;
-    public string nextScene;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private bool _timerFinished;
+    private bool _sceneTransitionStarted;
+
+    private void Start()
     {
         _timer = timer;
+
+        if (continueButton) return;
+        Debug.LogError("Continue Button is not assigned!");
+        enabled = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         _timer -= Time.deltaTime;
 
         if (_timer > 0) return;
-        if (!GameEventManager.instance) return;
-        GameEventManager.instance.sceneEvents.OnLoadScene(nextScene);
+        
+        continueButton.SetActive(true);
     }
 }
